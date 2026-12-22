@@ -1,0 +1,71 @@
+.mem {
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding: 32px 16px;
+    text-align: center;
+    color: #fff6ee;
+    font-family: Nunito, sans-serif;
+    position: relative;
+    z-index: 3;
+    margin-top: 5rem;
+}
+
+.mem h1 {
+    font-family: Fredoka, sans-serif;
+    margin: 0 0 8px;
+}
+
+.mem-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    max-width: 420px;
+    margin: 24px auto;
+}
+
+.mem-card {
+    aspect-ratio: 1;
+    border: 0;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: clamp(1.6rem, 8vw, 2.6rem);
+    background: #e8456b;
+    color: #fff;
+    transition: transform .2s;
+}
+
+.mem-card.open {
+    background: #ffd6e0;
+    transform: rotateY(180deg);
+}
+
+.mem-card.open span {
+    display: block;
+    transform: rotateY(180deg);
+}
+
+.mem-card.found {
+    background: #cdeccf;
+}
+
+.mem-btn {
+    border: 0;
+    border-radius: 999px;
+    padding: 10px 22px;
+    margin: 4px;
+    font: 700 1rem Nunito, sans-serif;
+    cursor: pointer;
+    background: #ffe8a3;
+    color: #3a1531;
+}
+
+.mem button:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mem-card {
+        transition: none;
+    }
+}

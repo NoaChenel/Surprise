@@ -1,0 +1,110 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700&display=swap');
+
+.mg {
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding: 56px 20px;
+    color: #fff6ee;
+    font-family: Nunito, sans-serif;
+    position: relative;
+    z-index: 3;
+    margin-top: 5rem;
+}
+
+.mg-wrap {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.mg h1 {
+    font: 600 clamp(2.2rem, 7vw, 3.5rem)/1.05 Fredoka, sans-serif;
+    margin: 0 0 12px;
+}
+
+.mg-intro {
+    max-width: 46ch;
+    line-height: 1.6;
+    margin: 0 0 40px;
+}
+
+.mg-grid {
+    display: grid;
+    gap: 24px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+
+/* Chaque jeu est un paquet cadeau avec son ruban */
+.mg-gift {
+    position: relative;
+    overflow: hidden;
+    text-align: left;
+    border: 0;
+    border-radius: 14px;
+    padding: 28px 64px 24px 24px;
+    cursor: pointer;
+    color: #3a1531;
+    font: inherit;
+    transition: transform .2s;
+}
+
+.mg-gift::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 24px;
+    width: 14px;
+    background: #e8456b;
+}
+
+.mg-gift::after {
+    content: "🎀";
+    position: absolute;
+    top: 8px;
+    right: 11px;
+    font-size: 2rem;
+}
+
+.mg-gift:hover {
+    transform: rotate(-1.5deg) scale(1.02);
+}
+
+.mg-gift:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 4px;
+}
+
+.mg-emoji {
+    display: block;
+    font-size: 2.4rem;
+}
+
+.mg-name {
+    display: block;
+    font: 600 1.5rem Fredoka, sans-serif;
+    margin: 8px 0;
+}
+
+.mg-text {
+    display: block;
+    line-height: 1.5;
+    min-height: 4.5em;
+}
+
+.mg-play {
+    display: inline-block;
+    margin-top: 18px;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mg-gift {
+        transition: none;
+    }
+
+    .mg-gift:hover {
+        transform: none;
+    }
+}
