@@ -1,15 +1,17 @@
 import { useState } from "react";
 import "@styles/tab.css";
+import Background from "@components/background";
 
 // ---- Types ----
 export type TabItem = {
     label: string;
     content: React.ReactNode;
+    Background?: React.ReactNode;
 };
 
 type TabsProps = {
     items: TabItem[];
-    defaultIndex?: number; // onglet actif au montage (0 par défaut)
+    defaultIndex?: number;
 };
 
 // ---- Composant ----
@@ -20,6 +22,7 @@ export default function Tabs({ items, defaultIndex = 0 }: TabsProps) {
 
     return (
         <div className="tabs-root">
+            {items[activeIndex].Background ?? <Background/>}
             {/* Barre d'onglets */}
             <div className="tabs-bar" role="tablist">
                 {items.map((item, i) => (

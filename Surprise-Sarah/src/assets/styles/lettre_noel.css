@@ -1,0 +1,287 @@
+/* ===================== lettre_noel ROOT ===================== */
+
+.lettre_noel-root {
+    position: relative;
+    z-index: 3;
+
+    display: flex;
+    justify-content: center;
+
+    padding: 6rem 1.5rem 4rem;
+}
+
+/* ===================== REVEAL ===================== */
+
+.lettre_noel-reveal {
+    opacity: 0;
+    transform: translateY(24px);
+
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+
+    margin: 0 0 1.4rem;
+
+    will-change: opacity, transform;
+}
+
+.lettre_noel-reveal.lettre_noel-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===================== MAIN CARD ===================== */
+
+.lettre_noel-card {
+    position: relative;
+
+    max-width: 720px;
+    width: 100%;
+
+    background:
+        radial-gradient(ellipse at top right,
+            rgba(184, 134, 45, 0.08),
+            transparent 45%),
+        rgba(5, 20, 13, 0.76);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(218, 183, 105, 0.25);
+
+    border-radius: 20px;
+
+    padding: 3rem 3.5rem;
+
+    color: rgba(255, 255, 255, 0.88);
+
+    font-size: 17px;
+    line-height: 1.9;
+
+    box-shadow:
+        0 0 35px rgba(0, 0, 0, 0.2),
+        0 0 25px rgba(190, 145, 55, 0.05),
+        inset 0 0 30px rgba(255, 255, 255, 0.015);
+
+    overflow: hidden;
+}
+
+/* Bordure lumineuse intérieure */
+
+.lettre_noel-card::before {
+    content: "";
+
+    position: absolute;
+    inset: 7px;
+
+    border: 1px solid rgba(218, 183, 105, 0.08);
+    border-radius: 14px;
+
+    pointer-events: none;
+}
+
+/* ===================== TITLE ===================== */
+
+.lettre_noel-titre {
+    position: relative;
+
+    font-size: 27px;
+    font-weight: 600;
+
+    color: #f5d58c;
+
+    margin: 0 0 2.5rem;
+
+    text-align: center;
+    letter-spacing: 0.02em;
+
+    text-shadow:
+        0 0 15px rgba(245, 213, 140, 0.15);
+}
+
+/* ===================== DECORATIONS ===================== */
+
+.lettre_noel-decoration {
+    text-align: center;
+
+    color: #e7c77f;
+
+    font-size: 19px;
+    letter-spacing: 0.8rem;
+
+    margin-bottom: 1.5rem;
+
+    opacity: 0.8;
+
+    animation: christmasGlow 3s ease-in-out infinite alternate;
+}
+
+.lettre_noel-decoration-bottom {
+    text-align: center;
+
+    font-size: 21px;
+    letter-spacing: 0.5rem;
+
+    margin-top: 2.5rem;
+
+    opacity: 0.8;
+
+    animation: christmasGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes christmasGlow {
+    0% {
+        opacity: 0.5;
+        filter: drop-shadow(0 0 3px rgba(255, 215, 140, 0.2));
+    }
+
+    100% {
+        opacity: 1;
+        filter: drop-shadow(0 0 10px rgba(255, 215, 140, 0.5));
+    }
+}
+
+/* ===================== PARAGRAPHS ===================== */
+
+.lettre_noel-card p {
+    margin: 0 0 1.5rem;
+}
+
+/* ===================== FINAL MESSAGE ===================== */
+
+.lettre_noel-final {
+    font-size: 19px;
+    font-weight: 500;
+
+    margin-top: 2rem !important;
+}
+
+.lettre_noel-je-taime {
+    display: block;
+
+    font-size: 23px;
+    font-weight: 600;
+
+    text-align: center;
+
+    margin: 2rem 0 0.5rem !important;
+
+    line-height: 1.7;
+}
+
+/* ===================== SHINY WORDS ===================== */
+
+.lettre_noel-shine {
+    font-weight: 600;
+
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation: shine 4s linear infinite;
+}
+
+/* GOLD */
+
+.lettre_noel-shine--gold {
+    background-image: linear-gradient(90deg,
+            #f5d58c,
+            #fff1bd,
+            #d9a441,
+            #f5d58c);
+}
+
+/* CHRISTMAS RED */
+
+.lettre_noel-shine--red {
+    background-image: linear-gradient(90deg,
+            #ff8585,
+            #ffcccc,
+            #c93646,
+            #ff8585);
+}
+
+/* CHRISTMAS GREEN */
+
+.lettre_noel-shine--green {
+    background-image: linear-gradient(90deg,
+            #6ee7a0,
+            #c1f5d5,
+            #269b5c,
+            #6ee7a0);
+}
+
+/* SNOW WHITE */
+
+.lettre_noel-shine--snow {
+    background-image: linear-gradient(90deg,
+            #ffffff,
+            #bdeaff,
+            #ffffff);
+}
+
+/* ===================== SHINE ANIMATION ===================== */
+
+@keyframes shine {
+    0% {
+        background-position: 0% center;
+    }
+
+    100% {
+        background-position: 200% center;
+    }
+}
+
+/* ===================== MOBILE ===================== */
+
+@media (max-width: 620px) {
+
+    .lettre_noel-root {
+        padding: 4rem 1rem 3rem;
+    }
+
+    .lettre_noel-card {
+        padding: 2rem 1.5rem;
+
+        font-size: 16px;
+        line-height: 1.85;
+
+        border-radius: 16px;
+    }
+
+    .lettre_noel-titre {
+        font-size: 22px;
+        margin-bottom: 2rem;
+    }
+
+    .lettre_noel-decoration {
+        font-size: 16px;
+        letter-spacing: 0.5rem;
+    }
+
+    .lettre_noel-decoration-bottom {
+        font-size: 18px;
+    }
+
+    .lettre_noel-je-taime {
+        font-size: 20px;
+    }
+}
+
+/* ===================== ACCESSIBILITY ===================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .lettre_noel-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .lettre_noel-shine,
+    .lettre_noel-decoration,
+    .lettre_noel-decoration-bottom {
+        animation: none;
+    }
+}

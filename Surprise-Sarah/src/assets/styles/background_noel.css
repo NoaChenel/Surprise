@@ -1,0 +1,80 @@
+
+/* ===================== BACKGROUND ===================== */
+
+.bg_noel-gradient {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+
+    background:
+        radial-gradient(
+            ellipse at 15% 20%,
+            #17452e 0%,
+            transparent 50%
+        ),
+        radial-gradient(
+            ellipse at 85% 80%,
+            #5c1020 0%,
+            transparent 50%
+        ),
+        radial-gradient(
+            ellipse at 80% 10%,
+            #8b672b 0%,
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 50% 50%,
+            #102b20 0%,
+            #07120e 100%
+        );
+
+    animation: bgPulse_noel 10s ease-in-out infinite alternate;
+}
+
+/* ===================== BACKGROUND ANIMATION ===================== */
+
+@keyframes bgPulse_noel {
+    0% {
+        transform: scale(1);
+        filter: hue-rotate(0deg);
+    }
+
+    100% {
+        transform: scale(1.05);
+        filter: hue-rotate(8deg);
+    }
+}
+
+/* ===================== PARTICLES ===================== */
+
+.particles_noel {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* ===================== EMOJI LAYER ===================== */
+
+.emoji_noel-layer {
+    position: fixed;
+    inset: 0;
+
+    z-index: 2;
+    pointer-events: none;
+
+    overflow: hidden;
+    will-change: transform;
+}
+
+/* ===================== REDUCED MOTION ===================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .bg_noel-gradient {
+        animation: none;
+    }
+}

@@ -64,7 +64,6 @@ function RevealParagraph({ children, delay = 0 }: { children: React.ReactNode; d
 
         const check = () => {
             const rect = el.getBoundingClientRect();
-            console.log("scroll détecté, rect.top:", rect.top, "innerHeight:", window.innerHeight);
             if (rect.top < window.innerHeight - 50) {
                 setTimeout(() => el.classList.add("lettre-visible"), delay);
                 document.removeEventListener("scroll", check);
