@@ -100,7 +100,7 @@ export default function lettreNoel() {
                     site : cette lettre, mais aussi un onglet
                     que tu attends depuis bien assez longtemps…
                     <S color="red"> Mini-jeux !</S> Bon, pour
-                    le moment, il n’y en a qu’un seul, mais
+                    le moment, il n’y en a que deux, mais
                     c’est toujours mieux que rien !!
                 </RevealParagraph>
 
