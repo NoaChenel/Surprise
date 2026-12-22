@@ -13,13 +13,15 @@ type CountdownProps = {
     day: number;
     month: number;
     year: number;
+    hour?: number;
+    minute?: number;
     doneTitle?: string;
     doneMessage?: string;
     redirectTo?: string;
 };
 
-const getTargetDate = (day: number, month: number, year: number): Date => {
-    return new Date(year, month - 1, day, 0, 0, 0);
+const getTargetDate = (day: number, month: number, year: number, hour: number, minute: number): Date => {
+    return new Date(year, month - 1, day, hour, minute, 0);
 };
 
 const computeTimeLeft = (target: Date): TimeLeft => {
@@ -53,12 +55,14 @@ export default function Countdown({
     day,
     month,
     year,
+    hour = 0,
+    minute = 0,
     doneTitle = "Le grand jour est arrivé",
-    doneMessage = "Joyeux anniversaire de 6 mois ❤️",
+    doneMessage = "Joyeux Noel p'tit coeur",
     redirectTo
 }: CountdownProps) {
     const navigate = useNavigate();
-    const target = getTargetDate(day, month, year);
+    const target = getTargetDate(day, month, year, hour, minute);
     const [timeLeft, setTimeLeft] = useState<TimeLeft>(() => computeTimeLeft(target));
     const [done, setDone] = useState(() => computeTimeLeft(target).days === 0 &&
         computeTimeLeft(target).hours === 0 &&
@@ -89,7 +93,7 @@ export default function Countdown({
         }
     }, []);
 
-    const label = `${day} ${MONTH_NAMES[month - 1]} ${year}`;
+    const label = `${day} ${MONTH_NAMES[month - 1]} ${year} à ${pad(hour)}h${pad(minute)}`;
 
     return (
         <div className="cd-container">

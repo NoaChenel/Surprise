@@ -23,9 +23,10 @@ const Accueil = function () {
 
     return <>
         <Header />
-        <Tabs items={[{label : "Anniversaire", content : <Lettre/>, Background: <Background/>},
-                    {label : "6 mois", content : <Lettre6m/>, Background: <Background/>},
-                    {label : "Noel", content : <LettreNoel/>, Background: <BackgroundNoel/>}]}/>
+        <Tabs items={[{ label: "Anniversaire", content: <Lettre />, Background: <Background /> },
+        { label: "6 mois", content: <Lettre6m />, Background: <Background /> },
+        { label: "Noel", content: <LettreNoel />, Background: <BackgroundNoel /> }]}
+            defaultIndex={2} />
     </>
 }
 
