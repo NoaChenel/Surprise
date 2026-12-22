@@ -10,6 +10,10 @@ const games: Game[] = [
         id: "memory", name: "Memory", emoji: "🃏", color: "#ffd6e0",
         text: "Retrouve les paires cachées, avec le moins d’essais possible."
     },
+    {
+        id: "motus", name: "Motus", emoji: "🔤", color: "#ffd9c2",
+        text: "Devine le mot caché en six essais."
+    },
 ];
 
 export default function MiniGame() {

@@ -1,0 +1,94 @@
+.motus {
+    position: relative;
+    z-index: 3;
+    margin-top: 5rem;
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding: 32px 12px;
+    text-align: center;
+    color: #fff6ee;
+    font-family: Nunito, sans-serif;
+}
+
+.motus h1 {
+    font-family: Fredoka, sans-serif;
+    margin: 0 0 8px;
+}
+
+.motus-grid {
+    display: grid;
+    gap: 6px;
+    margin: 24px auto;
+}
+
+.motus-row {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+}
+
+.motus-cell {
+    flex: 1;
+    max-width: 46px;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border-radius: 6px;
+    background: #2b4a8b;
+    font-size: clamp(1rem, 5vw, 1.5rem);
+}
+
+.motus-cell.good {
+    background: #d9304f;
+}
+
+.motus-cell.moved b {
+    display: grid;
+    place-items: center;
+    width: 82%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #f2c230;
+    color: #3a1531;
+}
+
+.motus-keys {
+    max-width: 460px;
+    margin: 0 auto 16px;
+}
+
+.motus-keys div {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin-bottom: 6px;
+}
+
+.motus-keys button {
+    flex: 1;
+    max-width: 42px;
+    min-width: 0;
+    padding: 12px 0;
+    border: 0;
+    border-radius: 6px;
+    background: #ffd6e0;
+    color: #3a1531;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.motus-btn {
+    border: 0;
+    border-radius: 999px;
+    padding: 10px 22px;
+    margin: 4px;
+    font: 700 1rem Nunito, sans-serif;
+    background: #ffe8a3;
+    color: #3a1531;
+    cursor: pointer;
+}
+
+.motus button:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+}
